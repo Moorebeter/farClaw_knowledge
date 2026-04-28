@@ -1,0 +1,10 @@
+{
+  "model": "hermes",
+  "messages": [
+    {
+      "role": "user",
+      "content": "用5步完成一个简单任务"
+    }
+  ],
+  "stream": true
+}

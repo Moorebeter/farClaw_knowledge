@@ -1,0 +1,43 @@
+知识库对话
+curl -X POST "http://10.18.61.35:47861/chat/knowledge_base_chat" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "query": "你好，请介绍一下这个知识库",
+    "knowledge_base_name": "samples",
+    "top_k": 3,
+    "score_threshold": 0.5,
+    "history": [],
+    "file_list": [],
+    "user_name": "test_user",
+    "stream": false,
+    "web_search": false,
+    "model_name": "deepseek-chat",
+    "model_id": "deepseek-v3",
+    "temperature": 0.7,
+    "max_tokens": null,
+    "prompt_name": "default"
+  }'
+
+获取知识库列表
+curl -X GET "http://10.18.61.35:47861/knowledge_base/list_knowledge_bases"
+
+创建知识库
+curl -X POST "http://10.18.61.35:47861/knowledge_base/create_knowledge_base" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "knowledge_base_name": "my_new_kb"
+  }'
+
+上传文件到知识库
+curl -X POST "http://10.18.61.35:47861/knowledge_base/upload_docs" \
+  -F "files=@/path/to/your/file1.pdf" \
+  -F "files=@/path/to/your/file2.docx" \
+  -F "knowledge_base_name=my_new_kb" \
+  -F "override=true" \
+  -F "to_vector_store=true" \
+  -F "chunk_size=500" \
+  -F "chunk_overlap=50" \
+  -F "zh_title_enhance=false"
+
+获取知识库内的文件列表
+curl -X GET "http://10.18.61.35:47861/knowledge_base/list_files?knowledge_base_name=my_new_kb"

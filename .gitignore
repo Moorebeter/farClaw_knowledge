@@ -1,0 +1,36 @@
+# IDE / Tool directories
+.claude/
+.trae/*
+!.trae/skills/
+.workbuddy/
+.vscode/
+.idea/
+*.code-workspace
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Node.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Large files (>50MB) safety net
+*.docx
+*.pdf
+*.xlsx
+!**/package.json
+!**/*.md
